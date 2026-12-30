@@ -57,7 +57,16 @@ for (const folder of ["cmaps", "standard_fonts", "iccs", "wasm"]) {
     filter: (name) => !name.toLowerCase().includes("quickjs"),
   })
 }
+// Mebius: the port comes from the same file the local service reads. MEBIUS_DEFAULTS=upstream is for the e2e suite.
+let port = 7887
+try {
+  port = JSON.parse(await readFile(".local/mebius.json", "utf8")).port || port
+} catch {}
 const base = {
+  define: {
+    __MEBIUS_PORT__: String(Number(process.env.MEBIUS_PORT) || port),
+    __MEBIUS_LOCAL__: String(process.env.MEBIUS_DEFAULTS !== "upstream"),
+  },
   bundle: true,
   outdir: out,
   target: "chrome131",
@@ -113,4 +122,4 @@ const sizes = await Promise.all(
     async (name) => name + " " + (await stat(out + "/" + name + ".js")).size + " B",
   ),
 )
-console.log("Interleaf", pkg.version, "·", sizes.join(" · "))
+console.log("Mebius", pkg.version, "·", sizes.join(" · "))

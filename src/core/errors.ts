@@ -19,8 +19,8 @@ const detailErrors = {
   ],
   quota: ["免费额度已用完，请稍后再试或手动切换。", "Free quota exhausted. Retry later or switch services."],
   pack: [
-    "这种语言还没下载。点浏览器工具栏里的 Interleaf 下载。",
-    "This language is not downloaded yet. Click Interleaf in the toolbar to get it.",
+    "这种语言还没下载。点浏览器工具栏里的 Mebius 下载。",
+    "This language is not downloaded yet. Click Mebius in the toolbar to get it.",
   ],
   noLocal: [
     "这个 Chrome 没有本机翻译，请更新 Chrome 或换一个接口。",

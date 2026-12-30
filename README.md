@@ -1,4 +1,6 @@
-# Interleaf
+# Mebius
+
+> A personal copy of [Sma1lboy/interleaf](https://github.com/Sma1lboy/interleaf) (MIT), renamed Mebius in the UI. "Interleaf" below means this extension. What differs — the local service on `127.0.0.1:7887` that transcribes with whisper.cpp and translates through headless Claude Code, and a new install that already points at it — is described in [README.zh-CN.md](README.zh-CN.md).
 
 **English** · [简体中文](README.zh-CN.md)
 

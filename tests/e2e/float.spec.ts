@@ -190,7 +190,7 @@ test("hide asks where: a double click is harmless, and all sites turns the butto
     const f = await floatControls(h.page)
     await f.click("隐藏悬浮按钮")
     await expect.poll(f.names).toEqual(expect.arrayContaining(["在本站隐藏", "在所有网站隐藏", "返回"]))
-    expect(await f.visible()).toContain("工具栏里的 Interleaf")
+    expect(await f.visible()).toContain("工具栏里的 Mebius")
     await h.page.screenshot({ path: "test-results/hide-choice.png" })
     await f.click("返回")
     await expect.poll(f.names).toContain("隐藏悬浮按钮")

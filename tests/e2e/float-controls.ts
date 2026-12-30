@@ -6,7 +6,7 @@ export async function floatControls(page: Page) {
   const tree = async () => (await cdp.send("Accessibility.getFullAXTree")).nodes
   async function buttons() {
     const nodes = await tree()
-    const group = nodes.find((n) => n.role?.value === "group" && n.name?.value === "Interleaf")
+    const group = nodes.find((n) => n.role?.value === "group" && n.name?.value === "Mebius")
     if (!group) return []
     const ids = new Set([group.nodeId])
     for (const node of nodes) {

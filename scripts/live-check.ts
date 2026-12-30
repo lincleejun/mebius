@@ -30,7 +30,7 @@ if (!existsSync(".local/voice.wav")) {
     ".local/voice.wav",
   ])
 }
-const speech = "http://127.0.0.1:8787/v1/audio/transcriptions"
+const speech = "http://127.0.0.1:7887/v1/audio/transcriptions"
 const h = await rig("/watch?kind=bare", true)
 const results: Record<string, unknown> = {
   date: new Date().toISOString(),

@@ -101,9 +101,15 @@ export const localService: Service = {
   key: "",
   protocol: "chat",
 }
+// Mebius: the build bakes in the port of the local service (scripts/speech.mjs) and makes a new install use it,
+// so the extension works without a visit to Settings. Tests build and import without these and keep upstream's defaults.
+declare const __MEBIUS_PORT__: number | undefined
+declare const __MEBIUS_LOCAL__: boolean | undefined
+export const localBase = "http://127.0.0.1:" + (typeof __MEBIUS_PORT__ === "number" ? __MEBIUS_PORT__ : 7887)
+const here = typeof __MEBIUS_LOCAL__ !== "undefined" && __MEBIUS_LOCAL__
 export const defaults: Settings = {
-  service: null,
-  speech: null,
+  service: here ? { url: localBase + "/v1", model: "haiku", key: "", protocol: "chat" } : null,
+  speech: here ? { url: localBase + "/v1/audio/transcriptions", model: "whisper-1", key: "" } : null,
   prefs: {
     revision: 0,
     from: "auto",

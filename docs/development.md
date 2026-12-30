@@ -24,5 +24,5 @@ npm run package
 - `npm run study:slow` 让本地服务延迟返回，验证正文超时期间的输入框响应和限流后的重试。`npm run study:scale` 在五档屏幕像素比下检查工具栏和 PDF。
 - `npm run demo:media` 在本机生成试用素材，`npm run preview` 启动隔离的试用浏览器。`npm run preview:check -- --free` 使用 Google 网页接口验证试读入口。
 - `node scripts/speech-corpus.mjs` 在 `.local/asr` 生成转写测试素材，`npm run study:speech -- <名称>` 用它们跑一遍转写代码，统计断句、错漏字、等待时间和计费倍数，方法和结果见 [speech.md](speech.md)。需要先启动本机转写服务。
-- `npm run speech:setup` 可重建可选转写服务，需要 Git、CMake、C++ 工具链及约 547 MiB 的模型下载。`npm run speech` 仅监听 `127.0.0.1:8787`。
+- `npm run speech:setup` 可重建可选转写服务，需要 Git、CMake、C++ 工具链及约 547 MiB 的模型下载。`npm run speech` 仅监听 `127.0.0.1:7887`。
 - `npm run live`、`npm run live:speech` 与 `npm run preview:check` 会使用本机实际配置的端点，可能产生调用费用。前两项需要启动本机转写服务。它们不属于默认测试。

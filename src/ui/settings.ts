@@ -17,6 +17,7 @@ import {
   defaultModel,
   localize,
   label,
+  localBase,
   type Language,
   type Locale,
   type Endpoint,
@@ -324,7 +325,7 @@ export function showSettings({ container, info, back, complete, speech = false }
   const speechURLInput = field(
     tr("转写地址", "Transcription URL"),
     info.speech?.url ?? "",
-    "http://127.0.0.1:8787/v1",
+    localBase + "/v1",
   )
   const speechModel = field(tr("语音模型", "Speech model"), info.speech?.model ?? "whisper-1", "whisper-1")
   const speechKey = field(
@@ -336,11 +337,11 @@ export function showSettings({ container, info, back, complete, speech = false }
   )
   forgetOnOriginChange(speechURLInput.control, speechKey.control)
   const localSpeech = button(tr("填入本机地址", "Use local URL"), "link local-speech", () => {
-    speechURLInput.control.value = "http://127.0.0.1:8787/v1"
+    speechURLInput.control.value = localBase + "/v1"
     speechURLInput.control.dispatchEvent(new Event("input", { bubbles: true }))
     speechModel.control.value = "whisper-1"
     speechKey.control.value = ""
-    display(tr("请保持 Start-Speech.command 运行。", "Keep Start-Speech.command running."))
+    display(tr("请保持 Start-Speech.command（Mebius 本机服务）运行。", "Keep Start-Speech.command running."))
   })
   speechURLInput.wrap.prepend(div("field-heading", speechURLInput.title, localSpeech))
   const audio = el("details")

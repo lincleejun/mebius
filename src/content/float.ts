@@ -143,7 +143,7 @@ function install() {
     tip.role = "status"
     const rail = div("rail", trigger, tray, tip)
     rail.role = "group"
-    rail.ariaLabel = "Interleaf"
+    rail.ariaLabel = "Mebius"
     root.append(rail)
     document.documentElement.append(host)
     for (const b of [site, everywhere, back]) b.hidden = true
@@ -169,8 +169,8 @@ function install() {
       clearTimeout(tipTimer)
       tip.textContent = on
         ? tr(
-            "想找回来：点浏览器工具栏里的 Interleaf，在面板或设置里打开。",
-            "To bring it back, click Interleaf in the browser toolbar, then use the panel or Settings.",
+            "想找回来：点浏览器工具栏里的 Mebius，在面板或设置里打开。",
+            "To bring it back, click Mebius in the browser toolbar, then use the panel or Settings.",
           )
         : ""
       if ((from as PointerEvent | undefined)?.pointerType === "touch") deferClose(4600)

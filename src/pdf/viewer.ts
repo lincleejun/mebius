@@ -392,7 +392,7 @@ async function load(name: string, input: ArrayBuffer, revision: number | undefin
     baseWidth = base.width
     baseHeight = base.height
     header()
-    document.title = title + " · Interleaf"
+    document.title = title + " · Mebius"
     viewer.className = "document"
     viewer.dataset.pane = pane
     viewer.style.setProperty("--gutter", gutter + "px")

@@ -1,4 +1,53 @@
-# Interleaf
+# Mebius
+
+> 从 [Sma1lboy/interleaf](https://github.com/Sma1lboy/interleaf)（MIT）拷贝来的自用版本，界面改名为 Mebius。下文沿用上游说明，"Interleaf" 即本扩展。和上游不同的只有下面这一节。
+
+## Mebius 本机服务
+
+`npm run speech`（或双击 `Start-Speech.command`）起一个 Node 进程，只监听 `127.0.0.1:7887`，一个地址管两件事：
+
+| 路由 | 做什么 | 前提 |
+| --- | --- | --- |
+| `/v1/chat/completions` | 翻译。默认用本机 Claude Code 的无头模式（`claude -p`），走登录着的订阅，不需要 Key | 本机装了 `claude` 并已登录 |
+| `/v1/audio/transcriptions` | 用本机 whisper.cpp 转写，声音不出电脑 | 先跑一次 `npm run speech:setup` |
+
+**扩展不用配置**：新装的扩展默认就指向这个服务，翻译模型是 `haiku`，转写也指向它。想用 Sonnet，在设置的「我的 API」里把模型改成 `sonnet`。
+
+新机器（Mac）上：
+
+```sh
+npm ci && npm run build      # 然后在 chrome://extensions 加载 dist
+npm run speech:setup         # 可选，要转写才需要，约 547 MiB
+npm run speech               # 保持运行
+```
+
+**改端口或加别的上游**：写 `.local/mebius.json`（已被 `.gitignore` 忽略，放了 Key 就 `chmod 600`），改完端口要重新 `npm run build` 并在扩展管理页点「重新加载」，扩展里的默认地址是构建时写进去的。
+
+```json
+{
+  "port": 7887,
+  "upstreams": {
+    "deepseek-flash": { "url": "https://api.deepseek.com/v1", "key": "sk-…" },
+    "local": { "url": "http://127.0.0.1:11434/v1", "model": "qwen3:8b" },
+    "opus": { "cli": "claude", "model": "opus" }
+  }
+}
+```
+
+扩展请求里的模型名匹配哪一项就走哪一项，都不匹配走 `*`（默认是 Haiku）。`url` 是转发到 OpenAI 兼容接口，`cli` 是起一个无头的 Claude Code；写了 `model` 就把模型名改写成它。内置的三项是 `haiku`、`sonnet` 和 `*`，同名的会被你的配置覆盖。
+
+无头模式每个请求起一个 `claude -p`，不带工具、不读你的设置和 MCP、不存会话，冷启动约 3 到 4 秒，用量算在 Claude 订阅里。
+
+**扫描版 PDF**：扩展把页面图片发来，服务存成临时文件让无头 CLI 去读，读完就删。不配置时由当前模型（Haiku）读图，约 5 秒一页。想换成 Antigravity 的 Gemini，加一项 `vision`，带图片的请求就都走它（实测 17 到 40 秒一页，扩展的上限是 60 秒）：
+
+```json
+{ "upstreams": { "vision": { "cli": "agy", "model": "gemini-4-neon-low" } } }
+```
+
+模型名用 `agy models` 列出来的。agy 以 `--sandbox` 运行，但它没有"不存会话"的开关，每页会在 `agy conversations` 里留一条记录。
+
+---
+
 
 [English](README.md) · **简体中文**
 

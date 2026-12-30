@@ -9,7 +9,7 @@
     "build": "node scripts/build.mjs",
     "check": "tsc --noEmit",
     "test": "node --import tsx --test tests/unit/*.test.ts tests/unit/*.test.mjs",
-    "e2e": "npm run build && playwright test",
+    "e2e": "MEBIUS_DEFAULTS=upstream npm run build && playwright test; s=$?; npm run build; exit $s",
     "verify": "npm run check && npm test && npm run e2e",
     "package": "node scripts/build.mjs && node scripts/package.mjs && node scripts/check-package.mjs",
     "release:cws": "npm run package && node --import tsx scripts/release-cws.ts",

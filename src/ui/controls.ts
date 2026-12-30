@@ -127,7 +127,7 @@ export function iconBtn(name: Icon, label: string, onClick: () => void) {
   return b
 }
 export function wordmark() {
-  return div("brand", mark(24), span("product", "Interleaf"))
+  return div("brand", mark(24), span("product", "Mebius"))
 }
 export function notice(box: HTMLElement, text: string, tone: Tone = "") {
   const cls = "notice " + tone

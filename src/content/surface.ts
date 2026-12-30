@@ -163,7 +163,7 @@ export function selectionCard(
   const close = element("button", "close")
   close.append(strokeIcon("M7 7l10 10M7 17 17 7", 18))
   close.ariaLabel = tr("关闭", "Close")
-  head.append(mark(20), element("span", "name", "Interleaf"), element("span", "spacer"), copy, close)
+  head.append(mark(20), element("span", "name", "Mebius"), element("span", "spacer"), copy, close)
   const body = element("div", "answer wait", tr("翻译中…", "Translating…"))
   body.dir = "auto"
   body.setAttribute("aria-live", "polite")

@@ -17,7 +17,7 @@ const [tag = "latest", ...only] = process.argv.slice(2).filter((a) => !a.startsW
 const live = flags.includes("--live")
 const plain = flags.includes("--plain")
 const dir = resolve(".local/asr")
-const speech: Endpoint = { url: "http://127.0.0.1:8787/v1/audio/transcriptions", model: "whisper-1", key: "" }
+const speech: Endpoint = { url: "http://127.0.0.1:7887/v1/audio/transcriptions", model: "whisper-1", key: "" }
 type Clip = { lang: string; text?: string; kind: string; music?: number }
 const clips: Record<string, Clip> = JSON.parse(readFileSync(dir + "/clips/clips.json", "utf8"))
 

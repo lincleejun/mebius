@@ -84,7 +84,7 @@ export function playerBar(changed: (a: FloatActivity) => void) {
       : activity.captions
         ? tr("关闭双语字幕", "Turn off captions")
         : tr("双语字幕", "Bilingual captions")
-    tip.dataset.label = "Interleaf · " + toggle.ariaLabel
+    tip.dataset.label = "Mebius · " + toggle.ariaLabel
     place()
   }
 }

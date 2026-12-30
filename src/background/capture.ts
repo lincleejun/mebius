@@ -1,6 +1,6 @@
 import { send } from "../core/bridge"
 import { fail } from "../core/errors"
-import type { Action, Mood } from "../core/model"
+import { localBase, type Action, type Mood } from "../core/model"
 import { allowed, settings } from "./store"
 
 interface Capture {
@@ -91,9 +91,9 @@ export async function startCapture(tabId: number, frameId: number) {
     await allowed(service)
     if (await active()) fail("audioBusy")
     if (closing) await closing
-    if (speech.url === "http://127.0.0.1:8787/v1/audio/transcriptions" && !speech.key) {
+    if (speech.url === localBase + "/v1/audio/transcriptions" && !speech.key) {
       try {
-        const r = await fetch("http://127.0.0.1:8787/health", {
+        const r = await fetch(localBase + "/health", {
           credentials: "omit",
           redirect: "error",
           cache: "no-store",
